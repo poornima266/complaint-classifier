@@ -95,14 +95,7 @@ and once the model knows the company, it can lean on them.
 
 ## Challenges
 
-The biggest challenge was the data itself. I originally wanted to work with the actual text
-people wrote in their complaints and build a text classifier. It turned out the CFPB's website
-download quietly leaves the narrative column out, so after exporting a file and finding no text
-in it, I switched to pulling from their API instead. The first API pull timed out because I
-asked for too many narratives at once, so I dropped the batch size down. Then, even with the
-right settings, the API didn't hand back the narrative text at all through that endpoint. At
-that point I made the call to drop the text idea entirely and rebuild the project around the
-structured fields, which is what it is now.
+The biggest challenge was the data itself. I originally wanted to build a text classifier using what people wrote in their complaints. When I exported a file from the CFPB's website, there was no complaint text in it, so I switched to their API. My first request timed out because I asked for too many records at once, so I reduced the batch size. The requests then worked, but the text still wasn't there. I later learned that the CFPB had stopped publishing complaint narratives in August 2026. I dropped the text idea and rebuilt the project around the structured fields, which is what it is now.
 
 The other challenge was figuring out what was even worth predicting. My first few ideas looked
 fine until I actually counted the values and saw how skewed they were. That pushed me to explore
